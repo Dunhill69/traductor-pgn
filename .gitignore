@@ -1,0 +1,7 @@
+venv_build/
+build/
+dist/
+__pycache__/
+*.spec
+TraductorPGN.exe
+api_key.txt

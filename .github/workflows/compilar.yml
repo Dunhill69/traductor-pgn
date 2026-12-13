@@ -1,0 +1,64 @@
+# Arma TraductorPGN.exe en una computadora Windows de GitHub y lo publica
+# en la sección «Releases» del repositorio, listo para descargar.
+# Se ejecuta solo cada vez que se sube un cambio, o a mano desde la pestaña «Actions».
+name: Compilar TraductorPGN.exe
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compilar:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install google-genai pyinstaller pillow tzdata
+
+      - name: Comprobar el código
+        run: python -c "import traductor_pgn; print('OK', traductor_pgn.VERSION)"
+
+      - name: Compilar
+        run: >
+          pyinstaller --noconfirm --clean --onefile --windowed
+          --name TraductorPGN
+          --icon icono.ico --add-data "icono.ico;."
+          --collect-all google.genai
+          --collect-data certifi
+          --collect-data tzdata
+          traductor_pgn.py
+
+      - name: Empaquetar
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force entrega | Out-Null
+          Copy-Item dist\TraductorPGN.exe entrega\
+          Copy-Item Readme.md entrega\
+          Compress-Archive -Path entrega\* -DestinationPath TraductorPGN_windows.zip -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TraductorPGN_windows
+          path: TraductorPGN_windows.zip
+
+      - name: Publicar en Releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(python -c "import traductor_pgn; print(traductor_pgn.VERSION)")
+          gh release delete ultima --yes --cleanup-tag || true
+          gh release create ultima TraductorPGN_windows.zip \
+            --title "TraductorPGN v$VERSION (última versión)" \
+            --notes "Descargá **TraductorPGN_windows.zip**, descomprimilo y abrí **TraductorPGN.exe**. No hace falta instalar nada."
