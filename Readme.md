@@ -97,6 +97,7 @@ Doble clic en `crear_exe.bat`. Si falta Python, lo instala solo. Al terminar dej
 | `crear_exe.bat` | Arma el `.exe` en Windows (Opción B). |
 | `.github/workflows/compilar.yml` | Instrucciones para que GitHub arme el `.exe` (Opción A). |
 | `crear_icono.py` | Regenera el ícono si se borra. |
+| `LEEME.txt` | Instrucciones cortas para quien usa el programa; es lo único que va dentro del `.zip` junto al `.exe`. |
 
 ---
 

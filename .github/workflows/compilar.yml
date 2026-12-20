@@ -44,7 +44,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force entrega | Out-Null
           Copy-Item dist\TraductorPGN.exe entrega\
-          Copy-Item Readme.md entrega\
+          Copy-Item LEEME.txt entrega\
           Compress-Archive -Path entrega\* -DestinationPath TraductorPGN_windows.zip -Force
 
       - uses: actions/upload-artifact@v4

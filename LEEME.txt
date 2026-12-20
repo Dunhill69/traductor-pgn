@@ -1,0 +1,55 @@
+﻿TRADUCTOR DE COMENTARIOS PGN CON IA (GEMINI)
+============================================
+
+Traduce los comentarios de los cursos y partidas de ajedrez en formato PGN
+(el texto entre llaves { ... }). Las jugadas nunca se modifican.
+
+
+1. ABRIR EL PROGRAMA
+--------------------
+- Descomprimí este .zip (clic derecho > "Extraer todo") en una carpeta,
+  por ejemplo Documentos\TraductorPGN. No lo abras desde adentro del .zip.
+- Hacé doble clic en TraductorPGN.exe.
+- Si Windows muestra "Windows protegió su PC", hacé clic en
+  "Más información" y después en "Ejecutar de todas formas".
+- Si no pasa nada al hacer doble clic, o el archivo desaparece, lo bloqueó
+  el antivirus: buscalo en Seguridad de Windows > Protección contra virus >
+  Historial de protección y permitilo.
+- Necesita Windows 10 u 11 de 64 bits.
+
+
+2. LA CLAVE DE GEMINI (solo la primera vez)
+-------------------------------------------
+El programa abre un asistente con 3 pasos:
+  1. "Abrir la página de Google": iniciás sesión con tu cuenta de Gmail,
+     aceptás las condiciones y tocás "Create API key".
+  2. Copiás la clave (empieza con AIza) y tocás "Pegar".
+  3. Tocás "Probar y guardar".
+La clave es gratuita. No la compartas: es como una contraseña.
+
+
+3. TRADUCIR
+-----------
+- Elegí el idioma.
+- Tocá "Elegir archivo PGN y traducir" y buscá tu archivo.
+- Esperá: la ventana muestra el avance y el tiempo que falta.
+- El traducido queda en la misma carpeta que el original, con el nombre
+  terminado en _traducido_es.pgn. El original no se toca.
+
+
+SI ALGO SE CORTA
+----------------
+- Si se corta internet o Gemini está saturado, el programa espera y
+  sigue solo.
+- Si se acaba el cupo gratuito del día, espera a que se renueve (entre las
+  4 y las 5 de la mañana en Argentina) y sigue solo. Dejá la PC encendida.
+- Si cancelaste o cerraste la ventana, no se pierde nada: volvé a elegir
+  el MISMO archivo original y sigue desde donde quedó.
+- Si la clave deja de funcionar, tocá "Cambiar clave".
+
+
+SI ALGO ANDA MAL
+----------------
+Pegá %APPDATA%\TraductorPGN en la barra del Explorador de archivos y
+mandale el archivo registro.txt a quien te pasó el programa: ahí dice
+qué pasó.
