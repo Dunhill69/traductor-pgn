@@ -794,7 +794,7 @@ function describirArchivo() {
   $('infoArchivo').innerHTML = html;
 }
 /* Tiempo por bloque: arranca con un valor prudente y se ajusta con las traducciones reales */
-const MS_BLOQUE_INICIAL = 25000;
+const MS_BLOQUE_INICIAL = 35000;
 function estimacion(e) {
   if (!e.bloques) return '<div class="aviso">⏱ Ya está todo traducido: tocá «Traducir» para armar el archivo.</div>';
   const msBloque = almacen.get('msBloque', MS_BLOQUE_INICIAL);
