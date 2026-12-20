@@ -4,6 +4,9 @@ Traduce automáticamente los comentarios de los cursos y partidas de ajedrez en 
 
 **Las jugadas nunca se modifican.** Solo se envía a la IA el texto de los comentarios; las jugadas, variantes, encabezados y comandos especiales (flechas `[%cal ...]`, relojes `[%clk ...]`, etc.) no salen del programa.
 
+> 🌐 **También funciona en el navegador, sin instalar nada:** <https://dunhill69.github.io/traductor-pgn/>
+> Cada persona usa su propia clave gratuita de Gemini y el archivo se procesa en su computadora.
+
 ---
 
 ## 👤 Para quien lo usa
@@ -97,6 +100,7 @@ Doble clic en `crear_exe.bat`. Si falta Python, lo instala solo. Al terminar dej
 | `crear_exe.bat` | Arma el `.exe` en Windows (Opción B). |
 | `.github/workflows/compilar.yml` | Instrucciones para que GitHub arme el `.exe` (Opción A). |
 | `crear_icono.py` | Regenera el ícono si se borra. |
+| `index.html` | La versión web (GitHub Pages). Es independiente del `.exe`: cambiarla no vuelve a compilarlo. |
 | `LEEME.txt` | Instrucciones cortas para quien usa el programa; es lo único que va dentro del `.zip` junto al `.exe`. |
 
 ---

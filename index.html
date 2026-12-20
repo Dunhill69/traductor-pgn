@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traductor PGN · comentarios de ajedrez con IA</title>
+<meta name="description" content="Traduce con Gemini los comentarios de tus cursos y partidas de ajedrez en PGN, sin tocar las jugadas. Gratis, con tu propia clave de Google.">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+:root{
+  --verde:#2e7d32;--verde-osc:#1b5e20;--verde-claro:#e8f5e9;--azul:#1565c0;--rojo:#c62828;
+  --fondo:#f4f6f3;--tarjeta:#fff;--texto:#1d2420;--gris:#5f6b63;--borde:#dde3dc;
+}
+@media (prefers-color-scheme:dark){
+  :root{--fondo:#121613;--tarjeta:#1b211d;--texto:#e6ebe7;--gris:#9aa69e;--borde:#2c352f;--verde-claro:#1f3322;--azul:#64a8f0;--rojo:#ef7070}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;gap:16px;align-items:center;margin-bottom:22px}
+header img{width:64px;height:64px;flex:none}
+h1{margin:0;font-size:1.6rem;line-height:1.2}
+header p{margin:4px 0 0;color:var(--gris)}
+.tarjeta{background:var(--tarjeta);border:1px solid var(--borde);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.tarjeta h2{margin:0 0 10px;font-size:1.1rem;display:flex;gap:10px;align-items:center}
+.num{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--verde);color:#fff;font-size:.9rem;align-items:center;justify-content:center;flex:none}
+.ok{color:var(--verde);font-weight:600}
+.mal{color:var(--rojo);font-weight:600}
+.gris{color:var(--gris);font-size:.92rem}
+ol{padding-left:1.3em;margin:6px 0 12px}
+ol li{margin:4px 0}
+button,.boton{font:inherit;border-radius:9px;border:1px solid var(--borde);background:var(--tarjeta);color:var(--texto);padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.boton:hover{border-color:var(--verde)}
+button.principal{background:var(--verde);border-color:var(--verde);color:#fff;font-weight:700;font-size:1.05rem;padding:11px 22px}
+button.principal:hover{background:var(--verde-osc)}
+button:disabled{opacity:.55;cursor:default}
+input[type=text],input[type=password],select,textarea{font:inherit;color:var(--texto);background:var(--fondo);border:1px solid var(--borde);border-radius:8px;padding:8px 10px}
+.fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fila input[type=password],.fila input[type=text]{flex:1;min-width:220px}
+#zona{border:2px dashed var(--borde);border-radius:12px;padding:22px;text-align:center;cursor:pointer;transition:.15s}
+#zona.encima,#zona:hover{border-color:var(--verde);background:var(--verde-claro)}
+#zona strong{color:var(--verde)}
+#infoArchivo{margin-top:10px}
+label.casilla{display:flex;gap:8px;align-items:flex-start;margin:10px 0;cursor:pointer}
+label.casilla input{margin-top:5px}
+progress{width:100%;height:18px;accent-color:var(--verde)}
+#mensaje{white-space:pre-line;min-height:4.8em;margin:8px 0;text-align:center}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--azul)}
+.aviso{background:var(--verde-claro);border-radius:10px;padding:10px 14px;margin-top:12px}
+.oculto{display:none!important}
+footer{text-align:center;color:var(--gris);font-size:.92rem;margin-top:26px}
+footer img{width:150px;height:150px;border-radius:10px;margin:10px 0 4px}
+footer a{color:var(--azul)}
+a{color:var(--azul)}
+.centro{text-align:center}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="data:image/png;base64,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" alt="">
+  <div>
+    <h1>Traductor de comentarios PGN</h1>
+    <p>Traduce con IA los comentarios de tus cursos y partidas de ajedrez. Las jugadas no se tocan.</p>
+  </div>
+</header>
+
+<!-- 1. CLAVE -->
+<section class="tarjeta" id="secClave">
+  <h2><span class="num">1</span> Tu clave de Gemini <span id="estadoClave"></span></h2>
+  <div id="claveLista" class="oculto">
+    <p>La clave está guardada en este navegador. <button id="btnCambiarClave">Cambiar clave</button></p>
+  </div>
+  <div id="claveForm">
+    <p>La traducción la hace la inteligencia artificial de Google (Gemini) con <b>tu propia clave gratuita</b>. Se saca una sola vez con tu cuenta de Google (la misma de Gmail):</p>
+    <ol>
+      <li>Tocá <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><b>Abrir la página de Google</b></a>, iniciá sesión, aceptá las condiciones y tocá <b>«Create API key»</b> (Crear clave de API).</li>
+      <li>Copiá la clave (un texto largo que empieza con <code>AIza</code>) y pegala acá:</li>
+    </ol>
+    <div class="fila">
+      <input type="password" id="clave" placeholder="AIza…" autocomplete="off" spellcheck="false">
+      <button id="btnVer" title="Mostrar u ocultar la clave">👁</button>
+      <button id="btnProbar">✔ Probar y guardar</button>
+    </div>
+    <p id="estadoPrueba" class="gris"></p>
+    <p class="gris">🔒 La clave queda guardada solo en este navegador y no se manda a ningún lado salvo a Google. No la compartas: es como una contraseña.</p>
+  </div>
+</section>
+
+<!-- 2. ARCHIVO -->
+<section class="tarjeta" id="secArchivo">
+  <h2><span class="num">2</span> El archivo PGN</h2>
+  <div id="zona" tabindex="0">
+    <div>📂 <strong>Elegí el archivo PGN</strong> o arrastralo acá</div>
+    <div class="gris">El archivo no se sube a ningún servidor: se procesa en tu computadora.</div>
+  </div>
+  <input type="file" id="archivo" accept=".pgn,.txt,application/x-chess-pgn,text/plain" class="oculto">
+  <div id="infoArchivo" class="gris"></div>
+</section>
+
+<!-- 3. IDIOMA -->
+<section class="tarjeta" id="secIdioma">
+  <h2><span class="num">3</span> Traducir</h2>
+  <div class="fila">
+    <label for="idioma">Traducir al:</label>
+    <select id="idioma"></select>
+  </div>
+  <label class="casilla"><input type="checkbox" id="indice">
+    <span>Traducir también el <b>índice</b> (títulos de capítulos y lecciones)<br>
+    <span class="gris">En los cursos de Chessable están en los encabezados <code>White</code> y <code>Black</code>. Los nombres de jugadores y las referencias a partidas quedan igual.</span></span>
+  </label>
+  <details>
+    <summary>Opciones avanzadas</summary>
+    <p class="gris">Con «Automático» se elige el mejor modelo disponible y, si uno falla o se queda sin cupo, se pasa solo al siguiente.</p>
+    <div class="fila"><label for="modelo">Modelo de IA:</label>
+      <select id="modelo"><option value="">Automático (recomendado)</option></select>
+      <button id="btnModelos">↻ Actualizar lista</button></div>
+    <p><label for="extras">Claves adicionales (opcional), una por línea:</label><br>
+    <span class="gris">Solo sirven si son de OTRA cuenta de Google: cada una suma su propio cupo gratuito diario.</span><br>
+    <textarea id="extras" rows="3" style="width:100%" spellcheck="false"></textarea></p>
+    <label class="casilla"><input type="checkbox" id="esperarCupo" checked>
+      <span>Si se acaba el cupo gratuito del día, esperar a que se renueve y seguir solo (hay que dejar esta página abierta)</span></label>
+    <p><button id="btnBorrarAvances">Borrar avances guardados</button> <span id="estadoAvances" class="gris"></span></p>
+  </details>
+  <p class="centro" style="margin-top:16px"><button class="principal" id="btnTraducir" disabled>Traducir</button></p>
+</section>
+
+<!-- PROGRESO -->
+<section class="tarjeta oculto" id="secProgreso">
+  <h2 id="tituloProgreso">Traduciendo…</h2>
+  <progress id="barra" max="100" value="0"></progress>
+  <div id="mensaje">Preparando…</div>
+  <p class="centro"><button id="btnCancelar">Cancelar</button></p>
+  <p class="gris centro">No cierres esta página mientras traduce. Si se corta, lo traducido no se pierde: volvé a elegir el mismo archivo y sigue desde donde quedó.</p>
+</section>
+
+<!-- RESULTADO -->
+<section class="tarjeta oculto" id="secResultado">
+  <h2 id="tituloResultado">¡Listo!</h2>
+  <div id="textoResultado"></div>
+  <p class="centro"><button class="principal" id="btnDescargar">⬇ Descargar el PGN traducido</button></p>
+</section>
+
+<section class="tarjeta">
+  <details>
+    <summary>¿Qué se manda a Google y qué no?</summary>
+    <p>A Gemini se le manda <b>solo el texto de los comentarios</b> <code>{ … }</code> (y los títulos del índice, si marcás esa casilla). Las jugadas, variantes, encabezados y comandos especiales como flechas <code>[%cal …]</code> o relojes <code>[%clk …]</code> nunca salen de tu computadora, así que es imposible que la IA los modifique. La notación queda en el estándar (Nf3, no Cf3) para que el archivo siga abriendo en cualquier programa de ajedrez.</p>
+    <p>Con la clave gratuita, Google puede usar el texto enviado para mejorar sus productos. Esta página no tiene servidor propio: no guarda ni ve tus archivos ni tu clave.</p>
+  </details>
+  <details>
+    <summary>¿Cuánto puedo traducir gratis?</summary>
+    <p>Google da un cupo gratuito por día. Un curso grande puede necesitar más de un día: si se acaba, la página espera a que se renueve (entre las 4 y las 5 de la mañana en Argentina) o podés cancelar y seguir otro día, que el avance queda guardado en este navegador.</p>
+  </details>
+  <details>
+    <summary>Otras formas de usarlo</summary>
+    <p>También existe como programa para Windows (<a href="https://github.com/Dunhill69/traductor-pgn/releases/latest/download/TraductorPGN_windows.zip">TraductorPGN.exe</a>) y como complemento para calibre (<a href="https://github.com/Dunhill69/Dunhill-calibre-plugins/releases?q=traductor_pgn">Traductor PGN</a>).</p>
+  </details>
+</section>
+
+<footer>
+  <div>Hecho por <b>Dunhill</b> · gratis y sin publicidad.</div>
+  <div>Si te sirvió, podés <a href="https://ko-fi.com/dunhill69" target="_blank" rel="noopener">☕ invitarme un café</a>.</div>
+  <a href="https://ko-fi.com/dunhill69" target="_blank" rel="noopener"><img src="data:image/png;base64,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" alt="Código QR para donar por Ko-fi"></a>
+  <div>Escaneá el código con el teléfono para donar por Ko-fi.</div>
+</footer>
+</main>
+
+<script>
+'use strict';
+/* =====================================================================
+   MOTOR (sin interfaz): igual que TraductorPGN.exe y el complemento de calibre
+   ===================================================================== */
+const Motor = (() => {
+const API = 'https://generativelanguage.googleapis.com/v1beta';
+const IDIOMAS = [['Español','es'],['Inglés','en'],['Francés','fr'],['Alemán','de'],['Italiano','it'],
+  ['Portugués','pt'],['Catalán','ca'],['Neerlandés','nl'],['Polaco','pl'],['Ruso','ru'],
+  ['Ucraniano','uk'],['Turco','tr'],['Chino (simplificado)','zh'],['Japonés','ja']];
+const MODELOS_RESPALDO = ['gemini-flash-latest','gemini-flash-lite-latest','gemini-3.8-flash',
+  'gemini-3.6-flash','gemini-3.5-flash-lite','gemini-2.5-flash','gemini-2.5-flash-lite'];
+const C = {MAX_MODELOS:8, MAX_CARACTERES_LOTE:30000, MAX_COMENTARIOS_LOTE:400, MAX_TOKENS:65536,
+  TIEMPO_LIMITE:300000, SIMULTANEOS:3, FALLOS_ANTES_DE_CAMBIAR:3, ESPERAS_MINUTO:4,
+  ENFRIAMIENTO:300000, RECHAZOS:3};
+
+class ErrorFatal extends Error {}
+class Cancelado extends Error {}
+class PedidoRechazado extends Error {}
+class ApiError extends Error { constructor(code, texto){ super(code + ' ' + texto); this.code = code; } }
+class ErrorRed extends Error {}
+
+const ocultar = c => c.length > 10 ? c.slice(0,4) + '…' + c.slice(-4) : '…';
+const limpiarClave = t => (t || '').replace(/[\s"'`]/g, '');
+
+let fetchFn = (...a) => fetch(...a);
+async function http(metodo, url, clave, cuerpo, limite = C.TIEMPO_LIMITE) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), limite);
+  try {
+    const opciones = {method: metodo, headers: {'x-goog-api-key': clave}, signal: ctrl.signal};
+    if (cuerpo) { opciones.headers['Content-Type'] = 'application/json'; opciones.body = JSON.stringify(cuerpo); }
+    const r = await fetchFn(url, opciones);
+    const texto = await r.text();
+    if (!r.ok) throw new ApiError(r.status, texto);
+    return texto ? JSON.parse(texto) : {};
+  } catch (e) {
+    if (e instanceof ApiError) throw e;
+    throw new ErrorRed(e && e.name === 'AbortError' ? 'La respuesta tardó demasiado' : String(e));
+  } finally { clearTimeout(t); }
+}
+
+// ---------- PGN ----------
+function decodificar(bytes) {
+  try { return new TextDecoder('utf-8', {fatal: true}).decode(bytes).replace(/^\uFEFF/, ''); }
+  catch (e) { return new TextDecoder('windows-1252').decode(bytes); }
+}
+
+function encontrarComentarios(texto) {
+  const rangos = []; let i = 0; const n = texto.length;
+  while (i < n) {
+    const c = texto[i];
+    if (c === '{') {
+      const fin = texto.indexOf('}', i + 1);
+      if (fin === -1) break;
+      rangos.push([i + 1, fin]); i = fin + 1;
+    } else if (c === '[') {
+      let j = i + 1, comillas = false;
+      while (j < n) {
+        const ch = texto[j];
+        if (comillas) { if (ch === '\\') { j += 2; continue; } if (ch === '"') comillas = false; }
+        else if (ch === '"') comillas = true;
+        else if (ch === ']' || ch === '\n') break;
+        j++;
+      }
+      i = j + 1;
+    } else if (c === ';') {
+      const fin = texto.indexOf('\n', i); i = fin === -1 ? n : fin + 1;
+    } else i++;
+  }
+  return rangos;
+}
+
+const ENCABEZADOS_INDICE = new Set(['Event','White','Black','ChapterName','StudyName']);
+function encontrarEncabezados(texto, comentarios) {
+  const re = /^[ \t]*\[(\w+)[ \t]+"((?:[^"\\\n]|\\.)*)"[ \t]*\]/gm;
+  const rangos = []; let j = 0, m;
+  while ((m = re.exec(texto))) {
+    if (!ENCABEZADOS_INDICE.has(m[1])) continue;
+    const a = m.index + m[0].indexOf('"') + 1, b = a + m[2].length;
+    while (j < comentarios.length && comentarios[j][1] < a) j++;
+    if (j < comentarios.length && comentarios[j][0] <= a) continue;
+    rangos.push([a, b]);
+  }
+  return rangos;
+}
+const valorEncabezado = s => s.replace(/\\(.)/g, '$1');
+const escaparEncabezado = s => s.split(/\s+/).filter(Boolean).join(' ').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+
+const RE_COMANDO = /\[%[^\]]*\]/g;
+const RE_LETRAS = /\p{L}/u;
+const separarComandos = c => [c.match(RE_COMANDO) || [], c.replace(RE_COMANDO, '')];
+
+const entidades = typeof document !== 'undefined' ? document.createElement('textarea') : null;
+function desescaparHtml(t) {
+  if (!/&[#\w]+;/.test(t) || !entidades) return t;
+  entidades.innerHTML = t; return entidades.value;
+}
+
+function reconstruir(contenido, trad) {
+  const [comandos] = separarComandos(contenido);
+  const inicio = contenido.slice(0, contenido.length - contenido.trimStart().length);
+  const final = contenido.slice(contenido.trimEnd().length);
+  trad = trad.trim().replace(/\{/g, '(').replace(/\}/g, ')');
+  if (!comandos.length) return inicio + trad + final;
+  const cmd = comandos.join(' ');
+  if (contenido.trimStart().startsWith('[%')) return inicio + cmd + ' ' + trad + final;
+  return inicio + trad + ' ' + cmd + final;
+}
+
+function analizar(texto, conIndice) {
+  const comentarios = encontrarComentarios(texto);
+  let rangos = comentarios.map(([a, b]) => [a, b, 'c']);
+  if (conIndice) {
+    rangos = rangos.concat(encontrarEncabezados(texto, comentarios).map(([a, b]) => [a, b, 'h']));
+    rangos.sort((x, y) => x[0] - y[0]);
+  }
+  const textos = new Map();
+  rangos.forEach(([a, b, tipo], k) => {
+    let t = tipo === 'h' ? valorEncabezado(texto.slice(a, b)) : separarComandos(texto.slice(a, b))[1];
+    t = desescaparHtml(t).trim();
+    if (RE_LETRAS.test(t)) textos.set(k, t);
+  });
+  return {rangos, textos};
+}
+
+function armarPGN(texto, rangos, traduccionDe) {
+  const partes = []; let pos = 0;
+  rangos.forEach(([a, b, tipo], k) => {
+    partes.push(texto.slice(pos, a));
+    const original = texto.slice(a, b), trad = traduccionDe(k);
+    partes.push(trad == null ? original : tipo === 'h' ? escaparEncabezado(trad) : reconstruir(original, trad));
+    pos = b;
+  });
+  partes.push(texto.slice(pos));
+  return partes.join('');
+}
+
+function armarLotes(items) {
+  const lotes = []; let actual = [], tam = 0;
+  for (const t of items) {
+    if (actual.length && (tam + t.length > C.MAX_CARACTERES_LOTE || actual.length >= C.MAX_COMENTARIOS_LOTE)) {
+      lotes.push(actual); actual = []; tam = 0;
+    }
+    actual.push(t); tam += t.length;
+  }
+  if (actual.length) lotes.push(actual);
+  return lotes;
+}
+
+// ---------- Tiempo ----------
+function formatoTiempo(ms) {
+  let s = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); s %= 60;
+  if (h) return `${h} h ${String(m).padStart(2,'0')} min`;
+  if (m) return `${m} min ${String(s).padStart(2,'0')} s`;
+  return `${s} s`;
+}
+function proximoReinicioCupo() {
+  // Medianoche de California (+5 minutos de margen)
+  const ahora = new Date();
+  for (let h = 1; h <= 26; h++) {
+    const t = new Date(ahora.getTime() + h * 3600000);
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: 'America/Los_Angeles',
+      hour: 'numeric', hourCycle: 'h23'}).formatToParts(t).map(x => [x.type, x.value]));
+    if (Number(p.hour) === 0) {
+      const base = new Date(t); base.setMinutes(5, 0, 0); return base.getTime();
+    }
+  }
+  return ahora.getTime() + 24 * 3600000;
+}
+const dormir = ms => new Promise(r => setTimeout(r, ms));
+async function esperar(ms, mensaje, avisar, cancelado) {
+  const fin = Date.now() + ms;
+  for (;;) {
+    const resta = fin - Date.now();
+    if (resta <= 0) return;
+    if (cancelado()) throw new Cancelado();
+    avisar(mensaje.replace('{s}', formatoTiempo(resta)));
+    await dormir(Math.min(1000, resta));
+  }
+}
+
+// ---------- Errores ----------
+const esClaveInvalida = e => /API_KEY_INVALID|API key not valid|API key expired/.test(String(e)) || e.code === 401;
+const esLimiteDiario = e => /PerDay|per day|RequestsPerDay/i.test(String(e));
+function segundosSugeridos(e, def) {
+  const m = /retryDelay['"]?\s*[:=]\s*['"]?(\d+(?:\.\d+)?)s/.exec(String(e));
+  return m ? Math.min(Math.floor(parseFloat(m[1])) + 2, 300) : def;
+}
+const sinInternet = () => typeof navigator !== 'undefined' && navigator.onLine === false;
+
+// ---------- Modelos ----------
+function puntaje(nombre) {
+  const n = nombre.toLowerCase(); let version, prelim;
+  if (n.endsWith('-latest')) { version = 99; prelim = 0.5; }
+  else { const m = /gemini-(\d+(?:\.\d+)?)/.exec(n); version = m ? parseFloat(m[1]) : 0; prelim = /preview|exp/.test(n) ? 1 : 0; }
+  const familia = /flash-lite|flash-8b/.test(n) ? 1 : n.includes('flash') ? 0 : n.includes('pro') ? 2 : 3;
+  return [familia, prelim, -version, n];
+}
+function comparar(a, b) { const x = puntaje(a), y = puntaje(b); for (let i = 0; i < 4; i++) { if (x[i] < y[i]) return -1; if (x[i] > y[i]) return 1; } return 0; }
+const EXCLUIR = ['embedding','tts','image','audio','live','native','transcribe','vision','omni','computer',
+  'robotics','nano','banana','veo','imagen','learnlm','aqa','thinking','deep-research','agent'];
+
+async function modelosDeTexto(clave, limite = 60000) {
+  const nombres = new Set(); let token = '';
+  for (let i = 0; i < 20; i++) {
+    const datos = await http('GET', API + '/models?pageSize=1000' + (token ? '&pageToken=' + encodeURIComponent(token) : ''), clave, null, limite);
+    for (const m of datos.models || []) {
+      const nombre = (m.name || '').replace('models/', '');
+      if (nombre.startsWith('gemini') && (m.supportedGenerationMethods || []).includes('generateContent')
+          && !EXCLUIR.some(x => nombre.toLowerCase().includes(x))) nombres.add(nombre);
+    }
+    token = datos.nextPageToken; if (!token) break;
+  }
+  return [...nombres].sort(comparar);
+}
+
+async function probarClave(clave) {
+  try {
+    const lista = await modelosDeTexto(clave, 30000);
+    if (!lista.length) return [false, 'La clave funciona, pero no tiene modelos de texto habilitados.', lista];
+    return [true, `¡La clave funciona! (${lista.length} modelos disponibles)`, lista];
+  } catch (e) {
+    if (e instanceof ApiError) {
+      if (esClaveInvalida(e) || [400, 401, 403].includes(e.code))
+        return [false, 'Google dice que la clave no es válida. Fijate de haberla copiado completa (empieza con «AIza»).', []];
+      return [false, `Google respondió con un error (${e.code}). Probá de nuevo en un rato.`, []];
+    }
+    if (sinInternet()) return [false, 'No hay conexión a internet. Revisá el wifi o el cable.', []];
+    return [false, 'No se pudo comprobar la clave: ' + e.message, []];
+  }
+}
+
+async function generar(clave, modelo, prompt, razonamiento, temperatura) {
+  const config = {maxOutputTokens: C.MAX_TOKENS, responseMimeType: 'application/json',
+    responseSchema: {type: 'ARRAY', items: {type: 'STRING'}}};
+  if (temperatura != null) config.temperature = temperatura;
+  if (razonamiento) config.thinkingConfig = razonamiento;
+  const datos = await http('POST', `${API}/models/${modelo}:generateContent`, clave,
+    {contents: [{role: 'user', parts: [{text: prompt}]}], generationConfig: config});
+  const cand = (datos.candidates || [{}])[0] || {};
+  let motivo = String(cand.finishReason || '');
+  const partes = (cand.content && cand.content.parts) || [];
+  const texto = partes.filter(p => !p.thought).map(p => p.text || '').join('');
+  if (!motivo && datos.promptFeedback && datos.promptFeedback.blockReason) motivo = 'BLOCKED';
+  return {texto, motivo};
+}
+
+class Proveedor {
+  constructor(claves, modelo, esperarCupo) {
+    this.claves = [...new Set(claves.filter(Boolean))];
+    this.modelo = modelo; this.esperarCupo = esperarCupo;
+    this.combos = []; this.agotado = new Set(); this.muerto = new Set();
+    this.pausa = new Map(); this.rechazos = new Map();
+    this.sinRazonamiento = new Set(); this.sinTemperatura = new Set();
+    this.reinicio = null; this.ultimo = null;
+  }
+  id(c) { return c[0] + '|' + c[1]; }
+  async preparar(avisar, cancelado) {
+    const validas = [];
+    for (let n = 0; n < this.claves.length; n++) {
+      const clave = this.claves[n];
+      const sufijo = this.claves.length > 1 ? ` (${n + 1} de ${this.claves.length})` : '';
+      let lista;
+      for (;;) {
+        if (cancelado()) throw new Cancelado();
+        avisar('Conectando con Gemini' + sufijo + '…');
+        try { lista = await modelosDeTexto(clave); break; }
+        catch (e) {
+          if (e instanceof ApiError) {
+            if (esClaveInvalida(e) || [400, 401, 403].includes(e.code)) { lista = null; break; }
+            lista = []; break;
+          }
+          if (sinInternet()) { await esperar(30000, 'No hay conexión a internet.\nRevisá el wifi o el cable; se reintenta en {s}…', avisar, cancelado); continue; }
+          lista = []; break;
+        }
+      }
+      if (lista === null) continue;
+      let modelos = lista.length ? lista : MODELOS_RESPALDO;
+      if (this.modelo) modelos = [this.modelo, ...modelos.filter(m => m !== this.modelo)];
+      validas.push([clave, modelos.slice(0, C.MAX_MODELOS)]);
+    }
+    if (!validas.length) throw new ErrorFatal('La clave de Gemini no es válida (o fue borrada).\n\nTocá «Cambiar clave» en el paso 1 y seguí los pasos para crear una nueva.');
+    this.combos = validas.flatMap(([c, ms]) => ms.map(m => [c, m]));
+  }
+  elegir(evitar) {
+    if (this.reinicio && Date.now() >= this.reinicio) { this.agotado.clear(); this.reinicio = null; }
+    const vivos = this.combos.filter(c => !this.muerto.has(this.id(c)));
+    if (!vivos.length) return [null, ['fatal']];
+    const ahora = Date.now();
+    let disp = vivos.filter(c => !this.agotado.has(this.id(c)) && (this.pausa.get(this.id(c)) || 0) <= ahora);
+    if (evitar && evitar.size) { const otros = disp.filter(c => !evitar.has(c[1])); if (otros.length) disp = otros; }
+    if (disp.length) { this.ultimo = disp[0]; return [disp[0], null]; }
+    const enPausa = vivos.filter(c => !this.agotado.has(this.id(c)) && this.pausa.has(this.id(c))).map(c => this.pausa.get(this.id(c)));
+    if (enPausa.length) return [null, ['pausa', Math.min(...enPausa)]];
+    if (!this.reinicio) this.reinicio = proximoReinicioCupo();
+    return [null, ['cupo', this.reinicio]];
+  }
+  marcar(combo, estado, ms = C.ENFRIAMIENTO) {
+    if (estado === 'agotado') this.agotado.add(this.id(combo));
+    else if (estado === 'muerto') this.muerto.add(this.id(combo));
+    else if (estado === 'clave') this.combos.filter(c => c[0] === combo[0]).forEach(c => this.muerto.add(this.id(c)));
+    else if (estado === 'pausa') this.pausa.set(this.id(combo), Date.now() + ms);
+  }
+  rechazo(combo, hubo) {
+    const k = this.id(combo);
+    if (!hubo) { this.rechazos.delete(k); return false; }
+    this.rechazos.set(k, (this.rechazos.get(k) || 0) + 1);
+    return this.rechazos.get(k) >= C.RECHAZOS;
+  }
+  parametros(modelo) {
+    const m = modelo.toLowerCase(); let razonamiento = null;
+    if (!this.sinRazonamiento.has(modelo)) {
+      if (m.includes('gemini-2.5')) razonamiento = {thinkingBudget: m.includes('pro') ? 128 : 0};
+      else if (!(m.includes('gemini-1') || m.includes('gemini-2.0'))) razonamiento = {thinkingLevel: 'low'};
+    }
+    const antiguo = /gemini-(1|2)\./.test(m);
+    return [razonamiento, antiguo && !this.sinTemperatura.has(modelo) ? 0.2 : null];
+  }
+}
+
+async function llamarIA(prov, prompt, avisar, cancelado, evitar) {
+  const fallos = new Map(), esperasMinuto = new Map();
+  for (;;) {
+    if (cancelado()) throw new Cancelado();
+    const [combo, espera] = prov.elegir(evitar);
+    if (!combo) {
+      if (espera[0] === 'fatal') throw new ErrorFatal('Ninguna clave ni modelo de Gemini funciona.\n\nRevisá la clave en el paso 1.');
+      if (espera[0] === 'pausa') {
+        await esperar(Math.max(1000, espera[1] - Date.now()), 'Gemini está saturado en este momento.\nSe vuelve a intentar en {s}…', avisar, cancelado);
+        continue;
+      }
+      if (!prov.esperarCupo) throw new ErrorFatal('Se usó todo el cupo gratuito de hoy en todos los modelos de Gemini.\n\nSe renueva cada día: volvé a elegir el mismo archivo mañana y sigue desde donde quedó.');
+      const hora = new Date(espera[1]).toLocaleTimeString('es', {hour: '2-digit', minute: '2-digit'});
+      await esperar(Math.max(1000, espera[1] - Date.now()),
+        'Se usó todo el cupo gratuito de hoy en todos los modelos.\nLo traducido ya está guardado. Sigue solo a las ' + hora + ' (falta {s}).\nDejá esta página abierta, o cancelá y seguí otro día.', avisar, cancelado);
+      continue;
+    }
+    const [clave, modelo] = combo; const k = prov.id(combo);
+    let error;
+    try {
+      const [raz, temp] = prov.parametros(modelo);
+      const r = await generar(clave, modelo, prompt, raz, temp);
+      prov.rechazo(combo, false); fallos.delete(k); esperasMinuto.delete(k);
+      return [r.texto, r.motivo, modelo];
+    } catch (e) {
+      if (e instanceof Cancelado || e instanceof ErrorFatal) throw e;
+      if (e instanceof ApiError) {
+        const codigo = e.code, texto = String(e);
+        if (codigo === 429) {
+          if (esLimiteDiario(e) || /spend/i.test(texto)) { prov.marcar(combo, 'agotado'); continue; }
+          const n = (esperasMinuto.get(k) || 0) + 1; esperasMinuto.set(k, n);
+          if (n > C.ESPERAS_MINUTO) { prov.marcar(combo, 'pausa', 120000); esperasMinuto.delete(k); continue; }
+          await esperar(segundosSugeridos(e, 30) * 1000, 'Límite de pedidos por minuto de Gemini.\nSigue en {s}…', avisar, cancelado);
+          continue;
+        }
+        if (esClaveInvalida(e) || codigo === 403) { prov.marcar(combo, 'clave'); continue; }
+        if (codigo === 404) { prov.marcar(combo, 'muerto'); continue; }
+        if (codigo === 400) {
+          const bajo = texto.toLowerCase();
+          if (bajo.includes('think') && !prov.sinRazonamiento.has(modelo)) { prov.sinRazonamiento.add(modelo); continue; }
+          if (bajo.includes('temperature') && !prov.sinTemperatura.has(modelo)) { prov.sinTemperatura.add(modelo); continue; }
+          if (prov.rechazo(combo, true)) { prov.marcar(combo, 'muerto'); continue; }
+          throw new PedidoRechazado(texto);
+        }
+        if (codigo >= 400 && codigo < 500) { prov.marcar(combo, 'pausa'); continue; }
+        error = e;
+      } else {
+        if (sinInternet()) {
+          await esperar(30000, 'Se cortó la conexión a internet.\nCuando vuelva, sigue solo (reintento en {s}).', avisar, cancelado);
+          continue;
+        }
+        error = e;
+      }
+    }
+    const n = (fallos.get(k) || 0) + 1; fallos.set(k, n);
+    if (n >= C.FALLOS_ANTES_DE_CAMBIAR) { prov.marcar(combo, 'pausa'); fallos.delete(k); continue; }
+    await esperar(5000 * 2 ** (n - 1), 'Gemini no respondió (servidor ocupado).\nReintentando en {s}…', avisar, cancelado);
+  }
+}
+
+const PROMPT = `Eres un traductor experto en literatura ajedrecística.
+Traduce al {idioma} cada uno de los textos de la lista JSON de abajo. Son comentarios de un curso de ajedrez.
+
+Reglas:
+- Devuelve SOLO una lista JSON con exactamente {n} textos, en el mismo orden.
+- Conserva sin cambios la notación de jugadas (ej.: 12.Nf3, Bxe5+, O-O, 1-0), las casillas, los símbolos (!, ?, +, #, =) y los nombres propios.
+- La notación va SIEMPRE con las letras originales en inglés (K, Q, R, B, N): nunca las conviertas a otro idioma (por ejemplo, Nf3 no pasa a ser Cf3).
+- Los títulos entre corchetes, como [Pawn Structure], se traducen pero conservan los corchetes.
+- Traduce siempre igual los términos que se repiten (nombres de planes, de variantes y de conceptos), usando la terminología ajedrecística habitual en {idioma}.
+- Conserva el formato: saltos de línea, viñetas y marcas Markdown.
+- Si un texto ya está en {idioma}, devuélvelo igual.
+- Algunos textos son títulos del índice del curso (capítulos y lecciones). Tradúcelos como títulos.
+- Si un texto es solo una referencia a una partida o a un estudio (nombres de jugadores, de torneos o de publicaciones, años), como «Leko vs. Caruana (Tata Steel, 2013)» o «Afek, Y. (1997)», devuélvelo exactamente igual.
+
+Textos:
+{textos}`;
+
+async function traducirLote(prov, idioma, textos, avisar, cancelado) {
+  const prompt = PROMPT.split('{idioma}').join(idioma).replace('{n}', textos.length)
+    .replace('{textos}', () => JSON.stringify(textos, null, 1));
+  const usados = new Set();
+  for (let intento = 0; intento < 2; intento++) {
+    if (cancelado()) throw new Cancelado();
+    let bruto, motivo, modelo;
+    try { [bruto, motivo, modelo] = await llamarIA(prov, prompt, avisar, cancelado, intento ? usados : null); }
+    catch (e) { if (e instanceof PedidoRechazado) break; throw e; }
+    usados.add(modelo);
+    if (motivo.includes('MAX_TOKENS')) { avisar('La respuesta fue demasiado larga; dividiendo el bloque…'); break; }
+    let datos; try { datos = JSON.parse(bruto); } catch (e) { continue; }
+    if (Array.isArray(datos) && datos.length === textos.length && datos.every(x => typeof x === 'string'))
+      return datos.map(d => d.trim() ? d : null);
+  }
+  if (textos.length === 1) return [null];
+  const mitad = Math.floor(textos.length / 2);
+  return [...await traducirLote(prov, idioma, textos.slice(0, mitad), avisar, cancelado),
+          ...await traducirLote(prov, idioma, textos.slice(mitad), avisar, cancelado)];
+}
+
+class Interrumpido extends Error {
+  constructor(causa, hechos, total) { super(causa.message); this.causa = causa; this.hechos = hechos; this.total = total; }
+}
+
+/* opciones: {texto, idioma, claves, modelo, esperarCupo, conIndice, hechas (Map texto->trad),
+              guardar(hechas), avisar(msg, valor), cancelado()} */
+async function traducir(o) {
+  const avisar = o.avisar || (() => {}), cancelado = o.cancelado || (() => false);
+  const claves = o.claves.map(limpiarClave).filter(Boolean);
+  if (!claves.length) throw new ErrorFatal('Falta la clave de Gemini (paso 1).');
+  const {rangos, textos} = analizar(o.texto, o.conIndice);
+  if (!textos.size) throw new ErrorFatal('El archivo no tiene comentarios { … } con texto para traducir.');
+  const unicos = [...new Set(textos.values())];
+  const conjunto = new Set(unicos);
+  const hechas = new Map([...(o.hechas || new Map())].filter(([t]) => conjunto.has(t)));
+  const pendientes = unicos.filter(t => !hechas.has(t));
+  const continuado = pendientes.length < unicos.length;
+  const totalChars = unicos.reduce((s, t) => s + t.length, 0) || 1;
+  const traduccionDe = k => { const t = textos.get(k); return t == null ? null : (hechas.has(t) ? hechas.get(t) : null); };
+  const contarHechos = () => [...textos.values()].filter(t => hechas.has(t)).length;
+  const fallidos = new Set();
+  const lotes = armarLotes(pendientes);
+
+  if (lotes.length) {
+    const prov = new Proveedor(claves, o.modelo, o.esperarCupo);
+    try { await prov.preparar(m => avisar(m, 3), cancelado); }
+    catch (e) { throw new Interrumpido(e, contarHechos(), textos.size); }
+    let detener = false, error = null, terminados = 0, charsNuevos = 0, detalle = '';
+    const parar = () => detener || cancelado();
+    const charsPrevios = totalChars - pendientes.reduce((s, t) => s + t.length, 0);
+    const inicio = Date.now(); let siguiente = 0;
+    const informar = () => {
+      const trans = Date.now() - inicio, hecho = (charsPrevios + charsNuevos) / totalChars;
+      let msg = `Avance: ${Math.floor(hecho * 100)} %  ·  bloques ${terminados} de ${lotes.length}` + (charsPrevios ? ' (continuando)' : '');
+      msg += '\nTranscurrido: ' + formatoTiempo(trans);
+      if (charsNuevos) msg += '  ·  falta aprox.: ' + formatoTiempo((totalChars - charsPrevios - charsNuevos) / (charsNuevos / Math.max(trans, 1000)));
+      if (prov.ultimo) msg += '\nModelo: ' + prov.ultimo[1];
+      if (detalle) msg += '\n' + detalle;
+      avisar(msg, 5 + hecho * 90);
+    };
+    const reloj = setInterval(informar, 500);
+    const trabajador = async () => {
+      while (!parar() && siguiente < lotes.length) {
+        const lote = lotes[siguiente++];
+        try {
+          const res = await traducirLote(prov, o.idioma, lote, m => { detalle = m; }, parar);
+          lote.forEach((t, i) => { if (res[i] == null) fallidos.add(t); else { hechas.set(t, res[i]); charsNuevos += t.length; } });
+          terminados++; detalle = '';
+          o.guardar && o.guardar(hechas);
+        } catch (e) { if (!error) error = e; detener = true; return; }
+      }
+    };
+    await Promise.all(Array.from({length: Math.min(C.SIMULTANEOS, lotes.length)}, trabajador));
+    clearInterval(reloj);
+    if (!error && cancelado()) error = new Cancelado();
+    if (error || terminados < lotes.length) {
+      o.guardar && o.guardar(hechas);
+      const causa = (error instanceof Cancelado || error instanceof ErrorFatal) ? error
+        : new ErrorFatal('Ocurrió un error inesperado:\n' + (error ? error.message : 'la traducción se detuvo sin terminar'));
+      const e = new Interrumpido(causa, contarHechos(), textos.size);
+      e.parcial = contarHechos() ? armarPGN(o.texto, rangos, traduccionDe) : null;
+      throw e;
+    }
+  }
+  avisar('Armando el archivo…', 98);
+  const resultado = armarPGN(o.texto, rangos, traduccionDe);
+  const nFallidos = [...textos.values()].filter(t => fallidos.has(t)).length;
+  return {pgn: resultado, total: textos.size, fallidos: nFallidos, continuado, hechas};
+}
+
+return {IDIOMAS, limpiarClave, ocultar, probarClave, modelosDeTexto, traducir, analizar, decodificar,
+  ErrorFatal, Cancelado, Interrumpido, C, setFetch: f => { fetchFn = f; }, _: {encontrarComentarios, encontrarEncabezados, armarPGN}};
+})();
+
+/* =====================================================================
+   INTERFAZ
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const almacen = {
+  get(k, def) { try { const v = localStorage.getItem('tpgn.' + k); return v == null ? def : JSON.parse(v); } catch (e) { return def; } },
+  set(k, v) { try { localStorage.setItem('tpgn.' + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem('tpgn.' + k); } catch (e) {} },
+  claves() { try { return Object.keys(localStorage).filter(k => k.startsWith('tpgn.avance.')); } catch (e) { return []; } },
+};
+let archivo = null;   // {nombre, texto}
+let resultado = null; // {pgn, nombre}
+let cancelar = false;
+let bloqueo = null;
+
+function hash(t) {   // FNV-1a de 52 bits, suficiente para reconocer el mismo archivo
+  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619); h2 = Math.imul(h2 ^ c, 2246822519); }
+  return (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16) + t.length.toString(16);
+}
+const claveAvance = (texto, idioma) => 'avance.' + hash(texto) + '.' + idioma;
+
+function iniciar() {
+  for (const [n] of Motor.IDIOMAS) $('idioma').add(new Option(n, n));
+  $('idioma').value = almacen.get('idioma', 'Español');
+  $('indice').checked = almacen.get('indice', false);
+  $('esperarCupo').checked = almacen.get('esperarCupo', true);
+  $('extras').value = (almacen.get('extras', []) || []).join('\n');
+  llenarModelos(almacen.get('modelos', []), almacen.get('modelo', ''));
+  const clave = almacen.get('clave', '');
+  $('clave').value = clave;
+  mostrarClave(!!clave);
+  actualizarAvances();
+
+  $('btnVer').onclick = () => { $('clave').type = $('clave').type === 'password' ? 'text' : 'password'; };
+  $('btnCambiarClave').onclick = () => mostrarClave(false, true);
+  $('btnProbar').onclick = probar;
+  $('clave').addEventListener('keydown', e => { if (e.key === 'Enter') probar(); });
+  $('zona').onclick = () => $('archivo').click();
+  $('zona').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('archivo').click(); } };
+  $('archivo').onchange = e => e.target.files[0] && cargar(e.target.files[0]);
+  ['dragenter', 'dragover'].forEach(ev => $('zona').addEventListener(ev, e => { e.preventDefault(); $('zona').classList.add('encima'); }));
+  ['dragleave', 'drop'].forEach(ev => $('zona').addEventListener(ev, e => { e.preventDefault(); $('zona').classList.remove('encima'); }));
+  $('zona').addEventListener('drop', e => e.dataTransfer.files[0] && cargar(e.dataTransfer.files[0]));
+  $('idioma').onchange = () => { almacen.set('idioma', $('idioma').value); describirArchivo(); };
+  $('indice').onchange = () => { almacen.set('indice', $('indice').checked); describirArchivo(); };
+  $('esperarCupo').onchange = () => almacen.set('esperarCupo', $('esperarCupo').checked);
+  $('modelo').onchange = () => almacen.set('modelo', $('modelo').value);
+  $('extras').onchange = () => almacen.set('extras', $('extras').value.split('\n').map(Motor.limpiarClave).filter(Boolean));
+  $('btnModelos').onclick = actualizarModelos;
+  $('btnBorrarAvances').onclick = () => { almacen.claves().forEach(k => localStorage.removeItem(k)); actualizarAvances(); describirArchivo(); };
+  $('btnTraducir').onclick = traducir;
+  $('btnCancelar').onclick = () => { cancelar = true; $('btnCancelar').disabled = true; $('btnCancelar').textContent = 'Cancelando…'; };
+  $('btnDescargar').onclick = descargar;
+  window.addEventListener('beforeunload', e => { if (!$('secProgreso').classList.contains('oculto')) { e.preventDefault(); e.returnValue = ''; } });
+  revisarBoton();
+}
+
+function mostrarClave(lista, enfocar) {
+  $('claveLista').classList.toggle('oculto', !lista);
+  $('claveForm').classList.toggle('oculto', lista);
+  $('estadoClave').innerHTML = lista ? '<span class="ok">✔ Configurada</span>' : (almacen.get('clave', '') ? '' : '<span class="mal">Falta</span>');
+  if (enfocar) $('clave').focus();
+  revisarBoton();
+}
+
+async function probar() {
+  const clave = Motor.limpiarClave($('clave').value);
+  $('clave').value = clave;
+  if (!clave) { estadoPrueba('Primero pegá la clave.', 'mal'); return; }
+  $('btnProbar').disabled = true;
+  estadoPrueba('Comprobando la clave con Google…' + (clave.startsWith('AIza') ? '' : ' (ojo: las claves de Gemini suelen empezar con «AIza»)'));
+  const [ok, msg, lista] = await Motor.probarClave(clave);
+  $('btnProbar').disabled = false;
+  estadoPrueba((ok ? '✔ ' : '✖ ') + msg, ok ? 'ok' : 'mal');
+  if (ok) {
+    almacen.set('clave', clave); almacen.set('modelos', lista); llenarModelos(lista, $('modelo').value);
+    setTimeout(() => mostrarClave(true), 900);
+  }
+}
+function estadoPrueba(t, clase) { $('estadoPrueba').textContent = t; $('estadoPrueba').className = clase || 'gris'; }
+
+function llenarModelos(lista, elegido) {
+  const s = $('modelo'); s.length = 1;
+  (lista || []).forEach(m => s.add(new Option(m, m)));
+  if (elegido && ![...s.options].some(o => o.value === elegido)) s.add(new Option(elegido, elegido));
+  s.value = elegido || '';
+}
+async function actualizarModelos() {
+  const clave = almacen.get('clave', '');
+  if (!clave) { alert('Primero configurá la clave de Gemini (paso 1).'); return; }
+  $('btnModelos').disabled = true;
+  try { const l = await Motor.modelosDeTexto(clave, 30000); almacen.set('modelos', l); llenarModelos(l, $('modelo').value); alert(`Se encontraron ${l.length} modelos.`); }
+  catch (e) { alert('No se pudo obtener la lista:\n' + e.message); }
+  $('btnModelos').disabled = false;
+}
+
+async function cargar(f) {
+  const bytes = new Uint8Array(await f.arrayBuffer());
+  archivo = {nombre: f.name, texto: Motor.decodificar(bytes)};
+  $('secResultado').classList.add('oculto');
+  describirArchivo();
+  revisarBoton();
+}
+function describirArchivo() {
+  if (!archivo) return;
+  const {textos} = Motor.analizar(archivo.texto, $('indice').checked);
+  const unicos = new Set(textos.values());
+  const hechas = almacen.get(claveAvance(archivo.texto, $('idioma').value), null);
+  let html = `<b>${escapar(archivo.nombre)}</b> · ${(archivo.texto.length / 1024).toFixed(0)} KB · ${textos.size} textos para traducir`;
+  if (!textos.size) html += '<br><span class="mal">Este archivo no tiene comentarios { … } con texto.</span>';
+  if (/_traducido_[a-z]{2}\.pgn$/i.test(archivo.nombre)) html += '<br><span class="mal">Este archivo ya parece traducido. Para continuar una traducción cortada, elegí el archivo ORIGINAL.</span>';
+  if (hechas) {
+    const n = [...unicos].filter(t => Object.prototype.hasOwnProperty.call(hechas, t)).length;
+    if (n) html += `<div class="aviso">Hay una traducción al ${escapar($('idioma').value)} empezada: ${n} de ${unicos.size} textos ya están traducidos. Al tocar «Traducir» sigue desde ahí.</div>`;
+  }
+  $('infoArchivo').innerHTML = html;
+}
+function escapar(t) { return t.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
+function revisarBoton() { $('btnTraducir').disabled = !(archivo && almacen.get('clave', '')); }
+function actualizarAvances() { const n = almacen.claves().length; $('estadoAvances').textContent = n ? `(${n} traducción(es) a medias guardadas)` : ''; }
+
+async function traducir() {
+  if (!archivo) return;
+  const idioma = $('idioma').value, ca = claveAvance(archivo.texto, idioma);
+  const previo = almacen.get(ca, {});
+  cancelar = false; resultado = null;
+  ['secClave', 'secArchivo', 'secIdioma', 'secResultado'].forEach(s => $(s).classList.add('oculto'));
+  $('secProgreso').classList.remove('oculto');
+  $('tituloProgreso').textContent = 'Traduciendo ' + archivo.nombre;
+  $('btnCancelar').disabled = false; $('btnCancelar').textContent = 'Cancelar';
+  $('barra').value = 0; $('mensaje').textContent = 'Preparando…';
+  try { if (navigator.wakeLock) bloqueo = await navigator.wakeLock.request('screen'); } catch (e) {}
+  const base = archivo.nombre.replace(/\.[^.]+$/, '').replace(/(_traducido.*|_ia.*)$/, '');
+  const codigo = (Motor.IDIOMAS.find(x => x[0] === idioma) || ['', 'xx'])[1];
+  const nombre = `${base}_traducido_${codigo}.pgn`;
+  let avisoGuardado = false;
+  try {
+    const r = await Motor.traducir({
+      texto: archivo.texto, idioma, conIndice: $('indice').checked,
+      claves: [almacen.get('clave', ''), ...(almacen.get('extras', []) || [])],
+      modelo: $('modelo').value, esperarCupo: $('esperarCupo').checked,
+      hechas: new Map(Object.entries(previo)),
+      guardar: h => { if (!almacen.set(ca, Object.fromEntries(h)) && !avisoGuardado) { avisoGuardado = true; console.warn('No se pudo guardar el avance'); } },
+      avisar: (m, v) => { $('mensaje').textContent = m; if (v != null) $('barra').value = v; },
+      cancelado: () => cancelar,
+    });
+    resultado = {pgn: r.pgn, nombre};
+    if (r.fallidos) almacen.set(ca, Object.fromEntries(r.hechas)); else almacen.del(ca);
+    let t = `<p>Textos traducidos: <b>${r.total - r.fallidos} de ${r.total}</b>.</p>`;
+    if (r.continuado) t += '<p class="gris">Se continuó una traducción que había quedado a medias.</p>';
+    if (r.fallidos) t += `<p class="mal">⚠ ${r.fallidos} texto(s) quedaron en el idioma original. Si volvés a traducir el mismo archivo, se reintentan solo esos.</p>`;
+    t += `<p class="gris">El archivo se llama <b>${escapar(nombre)}</b>. Revisá la carpeta de descargas.</p>`;
+    mostrarResultado('¡Listo!', t);
+    descargar();
+  } catch (e) {
+    const causa = e instanceof Motor.Interrumpido ? e.causa : e;
+    let t = '';
+    if (causa instanceof Motor.Cancelado) t = '<p>Traducción cancelada.</p>';
+    else t = `<p class="mal">${escapar(causa.message).replace(/\n/g, '<br>')}</p>`;
+    if (e instanceof Motor.Interrumpido && e.hechos) {
+      t += `<p>Lo traducido hasta ahora (${e.hechos} de ${e.total} textos) quedó guardado en este navegador. Para continuar, volvé a elegir <b>el mismo archivo original</b> y tocá «Traducir»: sigue desde donde quedó.</p>`;
+      if (e.parcial) { resultado = {pgn: e.parcial, nombre: nombre.replace('.pgn', '_parcial.pgn')}; t += '<p class="gris">Si querés ver cómo va, podés descargar la versión parcial (lo que falta queda en el idioma original).</p>'; }
+    }
+    mostrarResultado(causa instanceof Motor.Cancelado ? 'Cancelado' : 'La traducción se detuvo', t);
+    $('btnDescargar').textContent = '⬇ Descargar la versión parcial';
+    $('btnDescargar').classList.toggle('oculto', !resultado);
+  } finally {
+    try { bloqueo && await bloqueo.release(); } catch (e) {}
+    bloqueo = null;
+    actualizarAvances();
+  }
+}
+function mostrarResultado(titulo, html) {
+  $('secProgreso').classList.add('oculto');
+  ['secClave', 'secArchivo', 'secIdioma', 'secResultado'].forEach(s => $(s).classList.remove('oculto'));
+  $('tituloResultado').textContent = titulo;
+  $('textoResultado').innerHTML = html;
+  $('btnDescargar').textContent = '⬇ Descargar el PGN traducido';
+  $('btnDescargar').classList.toggle('oculto', !resultado);
+  describirArchivo();
+  $('secResultado').scrollIntoView({behavior: 'smooth'});
+}
+function descargar() {
+  if (!resultado) return;
+  const url = URL.createObjectURL(new Blob([resultado.pgn], {type: 'application/x-chess-pgn;charset=utf-8'}));
+  const a = document.createElement('a'); a.href = url; a.download = resultado.nombre;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+iniciar();
+</script>
+</body>
+</html>

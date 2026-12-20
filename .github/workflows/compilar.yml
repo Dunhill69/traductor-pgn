@@ -6,6 +6,12 @@ name: Compilar TraductorPGN.exe
 on:
   push:
     branches: [main, master]
+    # Solo cuando cambia el programa (la página web index.html no hace falta compilarla)
+    paths:
+      - traductor_pgn.py
+      - icono.ico
+      - LEEME.txt
+      - .github/workflows/compilar.yml
   workflow_dispatch:
 
 permissions:
