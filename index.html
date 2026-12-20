@@ -137,7 +137,7 @@ a{color:var(--azul)}
 
 <!-- RESULTADO -->
 <section class="tarjeta oculto" id="secResultado">
-  <h2 id="tituloResultado">¡Listo!</h2>
+  <h2 id="tituloResultado"></h2>
   <div id="textoResultado"></div>
   <p class="centro"><button class="principal" id="btnDescargar">⬇ Descargar el PGN traducido</button></p>
 </section>
@@ -338,7 +338,9 @@ function proximoReinicioCupo() {
   return ahora.getTime() + 24 * 3600000;
 }
 const dormir = ms => new Promise(r => setTimeout(r, ms));
+let esperaTotal = 0;
 async function esperar(ms, mensaje, avisar, cancelado) {
+  esperaTotal += ms;
   const fin = Date.now() + ms;
   for (;;) {
     const resta = fin - Date.now();
@@ -616,7 +618,8 @@ async function traducir(o) {
     let detener = false, error = null, terminados = 0, charsNuevos = 0, detalle = '';
     const parar = () => detener || cancelado();
     const charsPrevios = totalChars - pendientes.reduce((s, t) => s + t.length, 0);
-    const inicio = Date.now(); let siguiente = 0;
+    const inicio = Date.now(); let siguiente = 0; const esperaInicial = esperaTotal;
+    Object.defineProperty(prov, 'esperado', {get: () => (esperaTotal - esperaInicial) / C.SIMULTANEOS});
     const informar = () => {
       const trans = Date.now() - inicio, hecho = (charsPrevios + charsNuevos) / totalChars;
       let msg = `Avance: ${Math.floor(hecho * 100)} %  ·  bloques ${terminados} de ${lotes.length}` + (charsPrevios ? ' (continuando)' : '');
@@ -640,6 +643,7 @@ async function traducir(o) {
     };
     await Promise.all(Array.from({length: Math.min(C.SIMULTANEOS, lotes.length)}, trabajador));
     clearInterval(reloj);
+    o._stats = {bloques: terminados, ms: Date.now() - inicio - (prov.esperado || 0)};
     if (!error && cancelado()) error = new Cancelado();
     if (error || terminados < lotes.length) {
       o.guardar && o.guardar(hechas);
@@ -652,11 +656,21 @@ async function traducir(o) {
   }
   avisar('Armando el archivo…', 98);
   const resultado = armarPGN(o.texto, rangos, traduccionDe);
+  const stats = o._stats || null;
   const nFallidos = [...textos.values()].filter(t => fallidos.has(t)).length;
-  return {pgn: resultado, total: textos.size, fallidos: nFallidos, continuado, hechas};
+  return {pgn: resultado, total: textos.size, fallidos: nFallidos, continuado, hechas, stats};
 }
 
-return {IDIOMAS, limpiarClave, ocultar, probarClave, modelosDeTexto, traducir, analizar, decodificar,
+/* Estimación: cuántos caracteres y bloques (pedidos a Gemini) faltan */
+function estimar(texto, conIndice, hechas) {
+  const {textos} = analizar(texto, conIndice);
+  const unicos = [...new Set(textos.values())];
+  const pend = unicos.filter(t => !(hechas && Object.prototype.hasOwnProperty.call(hechas, t)));
+  return {total: textos.size, unicos: unicos.length, pendientes: pend.length,
+    caracteres: pend.reduce((s, t) => s + t.length, 0), bloques: armarLotes(pend).length};
+}
+
+return {IDIOMAS, limpiarClave, estimar, ocultar, probarClave, modelosDeTexto, traducir, analizar, decodificar,
   ErrorFatal, Cancelado, Interrumpido, C, setFetch: f => { fetchFn = f; }, _: {encontrarComentarios, encontrarEncabezados, armarPGN}};
 })();
 
@@ -772,11 +786,45 @@ function describirArchivo() {
   let html = `<b>${escapar(archivo.nombre)}</b> · ${(archivo.texto.length / 1024).toFixed(0)} KB · ${textos.size} textos para traducir`;
   if (!textos.size) html += '<br><span class="mal">Este archivo no tiene comentarios { … } con texto.</span>';
   if (/_traducido_[a-z]{2}\.pgn$/i.test(archivo.nombre)) html += '<br><span class="mal">Este archivo ya parece traducido. Para continuar una traducción cortada, elegí el archivo ORIGINAL.</span>';
+  if (textos.size) html += estimacion(Motor.estimar(archivo.texto, $('indice').checked, hechas));
   if (hechas) {
     const n = [...unicos].filter(t => Object.prototype.hasOwnProperty.call(hechas, t)).length;
     if (n) html += `<div class="aviso">Hay una traducción al ${escapar($('idioma').value)} empezada: ${n} de ${unicos.size} textos ya están traducidos. Al tocar «Traducir» sigue desde ahí.</div>`;
   }
   $('infoArchivo').innerHTML = html;
+}
+/* Tiempo por bloque: arranca con un valor prudente y se ajusta con las traducciones reales */
+const MS_BLOQUE_INICIAL = 25000;
+function estimacion(e) {
+  if (!e.bloques) return '<div class="aviso">⏱ Ya está todo traducido: tocá «Traducir» para armar el archivo.</div>';
+  const msBloque = almacen.get('msBloque', MS_BLOQUE_INICIAL);
+  const ms = Math.max(20000, e.bloques * msBloque + 10000);
+  const tokens = Math.round(e.caracteres / 4);
+  let icono, titulo, detalle;
+  if (ms <= 2 * 60000) { icono = '⚡'; titulo = 'Rápido'; detalle = 'debería estar listo en uno o dos minutos.'; }
+  else if (ms <= 15 * 60000) { icono = '⏱'; titulo = 'Tarda un rato'; detalle = 'podés dejarlo trabajando y volver.'; }
+  else { icono = '🐢'; titulo = 'Largo'; detalle = 'dejá la página abierta. Si se acaba el cupo gratuito del día, sigue solo cuando se renueve.'; }
+  const cuanto = ms <= 2 * 60000 ? '' : `unos ${aprox(ms)} — `;
+  let t = `<div class="aviso">${icono} <b>${titulo}:</b> ${cuanto}${detalle}<br>` +
+    `<span class="gris">${e.caracteres.toLocaleString('es')} caracteres por traducir (≈ ${tokens.toLocaleString('es')} tokens) en ${e.bloques} ${e.bloques === 1 ? 'pedido' : 'pedidos'} a Gemini`;
+  const rep = e.total - e.unicos;
+  if (rep) t += ` · ${rep} ${rep === 1 ? 'texto repetido se traduce' : 'textos repetidos se traducen'} una sola vez`;
+  t += almacen.get('msBloque', null) ? '. Estimado con la velocidad de tus traducciones anteriores.' : '. Es una estimación: depende de lo ocupado que esté Gemini.';
+  if (e.bloques > 120) t += '<br>⚠ Es muy grande: lo más probable es que necesite más de un día de cupo gratuito.';
+  return t + '</span></div>';
+}
+function aprox(ms) {
+  const min = ms / 60000;
+  if (min < 1.5) return '1 minuto';
+  if (min < 60) return Math.round(min) + ' minutos';
+  const h = min / 60;
+  return (h < 10 ? h.toFixed(1).replace('.', ',') : Math.round(h)) + ' horas';
+}
+function aprenderVelocidad(stats) {
+  if (!stats || stats.bloques < 2 || stats.ms <= 0) return;
+  const medido = Math.min(180000, Math.max(3000, stats.ms / stats.bloques));
+  const previo = almacen.get('msBloque', null);
+  almacen.set('msBloque', Math.round(previo ? previo * 0.5 + medido * 0.5 : medido));
 }
 function escapar(t) { return t.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
 function revisarBoton() { $('btnTraducir').disabled = !(archivo && almacen.get('clave', '')); }
@@ -808,6 +856,7 @@ async function traducir() {
       cancelado: () => cancelar,
     });
     resultado = {pgn: r.pgn, nombre};
+    aprenderVelocidad(r.stats);
     if (r.fallidos) almacen.set(ca, Object.fromEntries(r.hechas)); else almacen.del(ca);
     let t = `<p>Textos traducidos: <b>${r.total - r.fallidos} de ${r.total}</b>.</p>`;
     if (r.continuado) t += '<p class="gris">Se continuó una traducción que había quedado a medias.</p>';
